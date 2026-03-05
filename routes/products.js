@@ -20,10 +20,10 @@ router.get("/", async (req, res) => {
 
 // ✅ POST add product
 router.post("/", upload.single("image"), async (req, res) => {
-  const { name, price, category } = req.body;
+  const { name, price, category,description  } = req.body;
   const image = req.file.filename;
 
-  const product = new Product({ name, price, category, image });
+  const product = new Product({ name, price, category, image  ,description });
   await product.save();
   res.json({ message: "Product added", product });
 });
