@@ -1,10 +1,17 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true, // make it required
+    trim: true,     // remove extra spaces
+  },
   email: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
+    lowercase: true, // optional: store email in lowercase
+    trim: true,
   },
   password: {
     type: String,
@@ -17,4 +24,4 @@ const userSchema = new mongoose.Schema({
   }
 });
 
-export default mongoose.model("User", userSchema);
+export default mongoose.models.User || mongoose.model("User", userSchema);
