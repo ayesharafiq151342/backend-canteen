@@ -33,7 +33,7 @@ app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 app.get("/", (req, res) => res.send("Backend working 🚀"));
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
-app.use("/api/orders", orderRoutes); // Order routes
+app.use("/api/orders", orderRoutes);
 
 // ====================
 // MongoDB Connection
